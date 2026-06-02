@@ -1,0 +1,93 @@
+﻿@model IEnumerable<EventEaseV9.Models.Venue>
+
+@{
+    ViewData["Title"] = "Venues";
+}
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h1 class="fw-bold text-primary">
+            EventEase Venues
+        </h1>
+
+        <a asp-action="Create" class="btn btn-success btn-lg">
+            + Add Venue
+        </a>
+
+    </div>
+
+    <div class="row">
+
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-lg border-0 rounded-4 h-100">
+
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl"
+                             alt="Venue Image"
+                             class="card-img-top"
+                             style="height:250px; width:100%; object-fit:cover;" />
+                    }
+                    else
+                    {
+                        <img src="https://via.placeholder.com/400x250.png?text=No+Image"
+                             class="card-img-top"
+                             style="height:250px; width:100%; object-fit:cover;" />
+                    }
+                    <div class="card-body">
+
+                        <h3 class="card-title text-dark fw-bold">
+                            @item.VenueName
+                        </h3>
+
+                        <p class="card-text">
+                            <strong>Location:</strong>
+                            @item.Location
+                        </p>
+
+                        <p class="card-text">
+                            <strong>Capacity:</strong>
+                            @item.Capacity Guests
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer bg-white border-0 pb-4">
+
+                        <div class="d-flex justify-content-between">
+
+                            <a asp-action="Edit"
+                                   asp-route-id="@item.VenueId"
+                                   class="btn btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Details"
+                                   asp-route-id="@item.VenueId"
+                                   class="btn btn-info text-white">
+                                Details
+                            </a>
+
+                            <a asp-action="Delete"
+                                   asp-route-id="@item.VenueId"
+                                   class="btn btn-danger">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
